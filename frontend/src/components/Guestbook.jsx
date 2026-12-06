@@ -15,9 +15,9 @@ const WishCard = ({ entry, adminMode, onDelete }) => {
     day: "numeric",
   });
   return (
-    <article
+  <article
       data-testid="guestbook-wish-card"
-      className="group relative bg-white/80 backdrop-blur-md border border-white/80 shadow-[0_4px_24px_rgba(216,112,147,0.12)] p-5 transition-all duration-300 hover:shadow-[0_12px_36px_rgba(216,112,147,0.25)] hover:-translate-y-1"
+      className="group relative overflow-hidden min-w-0 bg-white/80 backdrop-blur-md border border-white/80 shadow-[0_4px_24px_rgba(216,112,147,0.12)] p-5 transition-all duration-300 hover:shadow-[0_12px_36px_rgba(216,112,147,0.25)] hover:-translate-y-1"
     >
       {entry.photo_path && (
         <img
@@ -28,7 +28,10 @@ const WishCard = ({ entry, adminMode, onDelete }) => {
           className="w-full object-cover mb-4 border-[6px] border-white outline outline-1 outline-[#E89FAD]/40 shadow-[0_4px_16px_rgba(216,112,147,0.2)]"
         />
       )}
-      <p className="font-serif-display text-xl sm:text-2xl leading-snug text-[#3B1E28] mb-4">
+      <p
+        style={{ overflowWrap: "anywhere", wordBreak: "break-word" }}
+        className="font-serif-display text-xl sm:text-2xl leading-snug text-[#3B1E28] mb-4"
+      >
         “{entry.message}”
       </p>
       <footer className="flex items-end justify-between gap-3">
